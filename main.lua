@@ -1,4 +1,4 @@
-- ===================================================================
+-- ===================================================================
 -- 1. CONFIGURATION & SERVICES
 -- ===================================================================
 local config = {
@@ -120,10 +120,14 @@ local function patchWeaponsCore()
                             if shared.NoRecoilEnabled then
                                 if not originalWeaponTunes[tune] then
                                     originalWeaponTunes[tune] = {
-                                        Recoil_X = tune.Recoil_X, Recoil_Z = tune.Recoil_Z,
-                                        RecoilForce_Tap = tune.RecoilForce_Tap, RecoilForce_Impulse = tune.RecoilForce_Impulse,
-                                        Recoil_Range = tune.Recoil_Range, Recoil_Camera = tune.Recoil_Camera,
-                                        RecoilAccelDamp_Crouch = tune.RecoilAccelDamp_Crouch, RecoilAccelDamp_Prone = tune.RecoilAccelDamp_Prone,
+                                        Recoil_X = tune.Recoil_X,
+                                        Recoil_Z = tune.Recoil_Z,
+                                        RecoilForce_Tap = tune.RecoilForce_Tap,
+                                        RecoilForce_Impulse = tune.RecoilForce_Impulse,
+                                        Recoil_Range = tune.Recoil_Range,
+                                        Recoil_Camera = tune.Recoil_Camera,
+                                        RecoilAccelDamp_Crouch = tune.RecoilAccelDamp_Crouch,
+                                        RecoilAccelDamp_Prone = tune.RecoilAccelDamp_Prone,
                                         Firemodes = tune.Firemodes,
                                     }
                                 end
@@ -213,11 +217,10 @@ shared.BrmMainLoop = RunService.Heartbeat:Connect(function()
         end
     end
 
-    for root, wire in pairs(activeWireframes) do
-        if not root or not root.Parent or not shared.HitboxEnabled then
-            pcall(function() wire:Destroy() end)
-            activeWireframes[root] = nil
-        end
+    for root, wire in pairs(activeWireframes) doif not root or not root.Parent or not shared.HitboxEnabled then
+pcall(function() wire:Destroy() end)
+activeWireframes[root] = nil
+end
 end
 for model, box in pairs(activeEsps) do
 if not model or not model.Parent or not model:FindFirstChild("Head") or not shared.EspEnabled then
