@@ -1,4 +1,4 @@
--- ===================================================================
+- ===================================================================
 -- 1. CONFIGURATION & SERVICES
 -- ===================================================================
 local config = {
@@ -160,7 +160,10 @@ shared.BrmMainLoop = RunService.Heartbeat:Connect(function()
         end
     end
     
-    if not shared.EspEnabled and next(activeEsps) ~= nil then for m, b in pairs(activeEsps) do pcall(function() b:Destroy() end) end activeEsps = {} end
+    if not shared.EspEnabled and next(activeEsps) ~= nil then 
+        for m, b in pairs(activeEsps) do pcall(function() b:Destroy() end) end 
+        activeEsps = {} 
+    end
 
     if shared.HitboxEnabled or shared.EspEnabled then
         for _, container in ipairs(Workspace:GetChildren()) do
@@ -215,8 +218,7 @@ shared.BrmMainLoop = RunService.Heartbeat:Connect(function()
             pcall(function() wire:Destroy() end)
             activeWireframes[root] = nil
         end
-    end
-
+end
 for model, box in pairs(activeEsps) do
 if not model or not model.Parent or not model:FindFirstChild("Head") or not shared.EspEnabled then
 pcall(function() box:Destroy() end)
