@@ -216,6 +216,7 @@ shared.BrmMainLoop = RunService.Heartbeat:Connect(function()
             activeWireframes[root] = nil
         end
     end
+
 for model, box in pairs(activeEsps) do
 if not model or not model.Parent or not model:FindFirstChild("Head") or not shared.EspEnabled then
 pcall(function() box:Destroy() end)
